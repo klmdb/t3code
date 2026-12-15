@@ -12239,6 +12239,7 @@
   "5a75006af1c51b0b": ["Pausa ", ["name"]],
   "f79937298ade6b25": "Ljudet är inte tillgängligt. Öppna filen eller försök spela upp igen.",
   "21ef54c9ca91c869": ["Försök igen med ", ["name"]],
+  "1edcb506141c1f4d": "Uppspelningsposition för ljudet",
   "f1b86aebe2e914c8": "Det tog för lång tid att förhandsvisa filen. Stäng den och försök igen.",
   "2b332e4dfe7a1c02": "Kunde inte läsa in filvisaren. Stäng den och försök igen.",
   "083d5ea0ddfdc86c": "Kunde inte läsa den här filen.",

@@ -1,6 +1,6 @@
 import { LoaderCircleIcon, PauseIcon, PlayIcon, XIcon, TriangleAlertIcon } from "lucide-react";
 import { useGT } from "gt-react";
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useRef, useState, type PointerEvent } from "react";
 import { audioMimeTypeFromExtension } from "@t3tools/shared/mediaPreview";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
@@ -118,6 +118,9 @@ function AudioChip(props: AudioPreviewProps) {
   const [ready, setReady] = useState(false);
   const [duration, setDuration] = useState(0);
   const [elapsed, setElapsed] = useState(0);
+  const scrub = useRef<{ pointerId: number; startX: number; dragging: boolean } | null>(null);
+  const scrubbed = useRef(false);
+  const [scrubbing, setScrubbing] = useState(false);
   const audioRef = useStableCallback((element: HTMLAudioElement | null) => {
     audio.current = element;
     if (element)
@@ -293,14 +296,58 @@ function AudioChip(props: AudioPreviewProps) {
       : playing
         ? PauseIcon
         : PlayIcon;
+  const seekable = ready && !props.failed && duration > 0;
+  const seek = (time: number) => {
+    const element = audio.current;
+    if (!element) return;
+    element.currentTime = time;
+    setElapsed(element.currentTime);
+  };
+  const endScrub = (event: PointerEvent<HTMLElement>) => {
+    if (scrub.current?.pointerId !== event.pointerId) return;
+    scrubbed.current = scrub.current.dragging;
+    scrub.current = null;
+    setScrubbing(false);
+  };
 
   return (
     <ContextChip
       kind="file"
       {...(props.failed ? { state: "invalid" as const } : {})}
       {...(props.variant === "bubble" ? { shape: "bubble" as const } : {})}
-      className="relative isolate overflow-hidden"
+      className={cn(
+        "relative isolate overflow-hidden has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-current",
+        seekable && "touch-pan-y",
+        scrubbing && "select-none",
+      )}
       title={props.failed ? gt`Audio unavailable. Open the file or retry playback.` : props.name}
+      // Dragging across the chip seeks; a press that does not move stays a click on what it hit.
+      onPointerDown={(event) => {
+        scrubbed.current = false;
+        if (!seekable || !event.isPrimary || event.button !== 0) return;
+        scrub.current = { pointerId: event.pointerId, startX: event.clientX, dragging: false };
+      }}
+      onPointerMove={(event) => {
+        const state = scrub.current;
+        if (state?.pointerId !== event.pointerId) return;
+        if (!state.dragging) {
+          if (Math.abs(event.clientX - state.startX) < 4) return;
+          state.dragging = true;
+          setScrubbing(true);
+          document.getSelection()?.removeAllRanges();
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        seek(Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) * duration);
+      }}
+      onPointerUp={endScrub}
+      onPointerCancel={endScrub}
+      onClickCapture={(event) => {
+        if (!scrubbed.current) return;
+        scrubbed.current = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
     >
       <span
         aria-hidden
@@ -333,6 +380,18 @@ function AudioChip(props: AudioPreviewProps) {
           middleTruncateAttachmentName(props.name)
         )}
       </ContextChipLabel>
+      {seekable && (
+        <input
+          type="range"
+          aria-label={gt`Audio playback position`}
+          min={0}
+          max={duration}
+          step={0.01}
+          value={Math.min(elapsed, duration)}
+          className="sr-only"
+          onChange={(event) => seek(event.target.valueAsNumber)}
+        />
+      )}
       <span dir="ltr" className="shrink-0 self-baseline text-3xs text-current">
         {props.failed
           ? gt`Unavailable`

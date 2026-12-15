@@ -12373,6 +12373,7 @@
   "5a75006af1c51b0b": ["Mettre ", ["name"], " en pause"],
   "f79937298ade6b25": "Audio indisponible. Ouvrez le fichier ou relancez la lecture.",
   "21ef54c9ca91c869": ["Réessayer ", ["name"]],
+  "1edcb506141c1f4d": "Position de lecture de l’audio",
   "f1b86aebe2e914c8": "L’aperçu de ce fichier a pris trop de temps. Fermez-le et réessayez.",
   "2b332e4dfe7a1c02": "Impossible de charger la visionneuse de fichiers. Fermez-la et réessayez.",
   "083d5ea0ddfdc86c": "Impossible de lire ce fichier.",

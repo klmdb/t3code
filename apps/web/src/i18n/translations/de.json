@@ -12424,6 +12424,7 @@
   "5a75006af1c51b0b": [["name"], " pausieren"],
   "f79937298ade6b25": "Audio nicht verfügbar. Öffne die Datei oder versuche die Wiedergabe erneut.",
   "21ef54c9ca91c869": [["name"], " erneut versuchen"],
+  "1edcb506141c1f4d": "Wiedergabeposition der Audiodatei",
   "f1b86aebe2e914c8": "Die Vorschau dieser Datei hat zu lange gedauert. Schließe sie und versuche es erneut.",
   "2b332e4dfe7a1c02": "Der Dateibetrachter konnte nicht geladen werden. Schließe ihn und versuche es erneut.",
   "083d5ea0ddfdc86c": "Diese Datei konnte nicht gelesen werden.",

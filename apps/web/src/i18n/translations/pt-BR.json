@@ -12327,6 +12327,7 @@
   "5a75006af1c51b0b": ["Pausar ", ["name"]],
   "f79937298ade6b25": "Áudio indisponível. Abra o arquivo ou tente reproduzir novamente.",
   "21ef54c9ca91c869": ["Tentar ", ["name"], " novamente"],
+  "1edcb506141c1f4d": "Posição de reprodução do áudio",
   "f1b86aebe2e914c8": "A pré-visualização deste arquivo demorou demais. Feche-o e tente novamente.",
   "2b332e4dfe7a1c02": "Não foi possível carregar o visualizador de arquivos. Feche-o e tente novamente.",
   "083d5ea0ddfdc86c": "Não foi possível ler este arquivo.",
